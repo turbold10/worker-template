@@ -1,0 +1,21 @@
+type Student {
+  id: ID!
+  name: String!
+  age: Int!
+  phone: String!
+}
+
+input CreateStudentInput {
+  name: String!
+  age: Int!
+  phone: String!
+}
+
+type Query {
+  getStudents: [Student!]!
+  getStudentById(id: String!): Student
+}
+
+type Mutation {
+  createStudent(input: CreateStudentInput!): Student!
+}
